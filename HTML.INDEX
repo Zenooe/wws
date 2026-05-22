@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ujian Online - Komputer dan Masyarakat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Custom Scrollbar for the question navigation grid */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+        /* Hide elements */
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <nav class="bg-blue-700 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-3">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    <span class="font-bold text-xl tracking-wide">EduExam Pro</span>
+                </div>
+                <div id="nav-user-info" class="hidden flex items-center gap-4 text-sm font-medium">
+                    <div class="hidden sm:block text-right">
+                        <div id="nav-nama" class="text-blue-100">Nama Mahasiswa</div>
+                        <div id="nav-nim" class="text-xs text-blue-200">NIM - Kelas</div>
+                    </div>
+                    <div class="bg-blue-800 px-4 py-2 rounded-lg border border-blue-600 shadow-inner flex items-center gap-2">
+                        <svg class="w-5 h-5 text-yellow-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span id="timer-display" class="font-mono text-lg font-bold text-yellow-300">00:00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow flex items-center justify-center p-4">
+        
+        <!-- Login Section -->
+        <div id="login-view" class="w-full max-w-md bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-100">
+            <div class="bg-blue-600 p-6 text-center">
+                <h2 class="text-2xl font-bold text-white">Portal Ujian Online</h2>
+                <p class="text-blue-100 mt-1 text-sm">Mata Kuliah: Komputer & Masyarakat</p>
+            </div>
+            <div class="p-8">
+                <form id="login-form" class="space-y-5">
+                    <div>
+                        <label for="nama" class="block text-sm font-medium text-slate-700 mb-1">Nama Lengkap</label>
+                        <input type="text" id="nama" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors" placeholder="Masukkan nama lengkap">
+                    </div>
+                    <div>
+                        <label for="nim" class="block text-sm font-medium text-slate-700 mb-1">Nomor Induk Mahasiswa (NIM)</label>
+                        <input type="text" id="nim" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors" placeholder="Masukkan NIM">
+                    </div>
+                    <div>
+                        <label for="kelas" class="block text-sm font-medium text-slate-700 mb-1">Kelas</label>
+                        <input type="text" id="kelas" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors" placeholder="Contoh: TI-3A">
+                    </div>
+                    
+                    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mt-6 rounded-r-lg">
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <svg class="h-5 w-5 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-xs text-yellow-700 font-medium">
+                                    Waktu pengerjaan 60 Menit. Ujian terdiri dari 50 soal Pilihan Ganda.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full mt-6 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg shadow transition-colors flex items-center justify-center gap-2">
+                        <span>Mulai Ujian</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Exam Section -->
+        <div id="exam-view" class="hidden w-full max-w-7xl mx-auto flex flex-col md:flex-row gap-6 items-start">
+            
+            <!-- Question Area -->
+            <div class="flex-grow w-full bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="border-b border-slate-100 bg-slate-50 px-6 py-4 flex justify-between items-center">
+                    <h3 class="font-semibold text-lg text-slate-800">Soal No. <span id="current-question-num" class="text-blue-600 font-bold text-xl">1</span></h3>
+                    <button onclick="clearAnswer()" class="text-sm text-red-500 hover:text-red-700 flex items-center gap-1 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                        Hapus Jawaban
+                    </button>
+                </div>
+                
+                <div class="p-6 sm:p-8 min-h-[300px]">
+                    <p id="question-text" class="text-lg text-slate-800 mb-8 leading-relaxed font-medium">Memuat pertanyaan...</p>
+                    
+                    <div class="space-y-4" id="options-container">
+                        <!-- Options will be injected here via JS -->
+                    </div>
+                </div>
+                
+                <!-- Navigation Buttons -->
+                <div class="bg-slate-50 px-6 py-4 border-t border-slate-100 flex justify-between items-center">
+                    <button id="btn-prev" onclick="prevQuestion()" class="px-5 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 font-medium transition flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        Sebelumnya
+                    </button>
+                    <button id="btn-next" onclick="nextQuestion()" class="px-5 py-2.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700 font-medium transition flex items-center gap-2">
+                        Selanjutnya
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation Grid -->
+            <div class="w-full md:w-80 flex-shrink-0 bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col h-[500px] md:h-auto md:max-h-[calc(100vh-120px)] sticky top-20">
+                <div class="bg-slate-800 text-white px-5 py-4 flex justify-between items-center">
+                    <h3 class="font-semibold">Navigasi Soal</h3>
+                    <span id="answered-count" class="text-xs bg-slate-700 px-2 py-1 rounded">0/50 Dijawab</span>
+                </div>
+                <div class="p-4 flex-grow overflow-y-auto custom-scrollbar">
+                    <div id="question-grid" class="grid grid-cols-5 gap-2">
+                        <!-- Grid buttons will be generated via JS -->
+                    </div>
+                </div>
+                <div class="p-4 border-t border-slate-100 bg-slate-50">
+                    <div class="flex flex-wrap gap-x-4 gap-y-2 mb-4 text-xs text-slate-600">
+                        <div class="flex items-center gap-1"><div class="w-3 h-3 rounded-sm bg-blue-600 text-white flex items-center justify-center"></div> Saat ini</div>
+                        <div class="flex items-center gap-1"><div class="w-3 h-3 rounded-sm bg-green-500"></div> Dijawab</div>
+                        <div class="flex items-center gap-1"><div class="w-3 h-3 rounded-sm border border-slate-300 bg-white"></div> Belum</div>
+                    </div>
+                    <button onclick="confirmSubmit()" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-lg shadow-sm transition-colors flex justify-center items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Selesai Ujian
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Section -->
+        <div id="result-view" class="hidden w-full max-w-2xl bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-100">
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-600 p-8 text-center text-white relative">
+                <div class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 backdrop-blur-sm">
+                    <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <h2 class="text-3xl font-bold mb-2">Ujian Selesai!</h2>
+                <p class="text-blue-100">Terima kasih telah mengikuti ujian ini.</p>
+            </div>
+            
+            <div class="p-8">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-6 mb-8 border-b border-slate-200 pb-8">
+                    <div class="space-y-2 w-full">
+                        <p class="text-sm text-slate-500 uppercase tracking-wider font-semibold">Data Mahasiswa</p>
+                        <div class="text-lg font-semibold text-slate-800" id="res-nama">Nama Lengkap</div>
+                        <div class="text-slate-600 flex gap-4">
+                            <span id="res-nim">NIM: -</span>
+                            <span id="res-kelas">Kelas: -</span>
+                        </div>
+                    </div>
+                    
+                    <div class="w-full md:w-auto flex-shrink-0 text-center bg-slate-50 p-6 rounded-xl border border-slate-200">
+                        <p class="text-sm font-medium text-slate-500 mb-1">Nilai Akhir</p>
+                        <div class="text-5xl font-extrabold text-blue-600" id="res-score">0</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4 text-center">
+                    <div class="bg-green-50 rounded-xl p-4 border border-green-100">
+                        <div class="text-2xl font-bold text-green-600" id="res-correct">0</div>
+                        <div class="text-xs font-semibold text-green-800 uppercase mt-1">Jawaban Benar</div>
+                    </div>
+                    <div class="bg-red-50 rounded-xl p-4 border border-red-100">
+                        <div class="text-2xl font-bold text-red-600" id="res-wrong">0</div>
+                        <div class="text-xs font-semibold text-red-800 uppercase mt-1">Jawaban Salah</div>
+                    </div>
+                    <div class="bg-slate-100 rounded-xl p-4 border border-slate-200">
+                        <div class="text-2xl font-bold text-slate-600" id="res-empty">0</div>
+                        <div class="text-xs font-semibold text-slate-700 uppercase mt-1">Tidak Dijawab</div>
+                    </div>
+                </div>
+
+                <div class="mt-8 text-center">
+                    <button onclick="location.reload()" class="bg-slate-800 hover:bg-slate-900 text-white px-6 py-2.5 rounded-lg font-medium transition-colors">
+                        Kembali ke Halaman Utama
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Modal Konfirmasi -->
+    <div id="confirm-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden z-[100] flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl max-w-sm w-full p-6 text-center transform scale-95 transition-transform duration-300">
+            <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+            </div>
+            <h3 class="text-xl font-bold text-slate-800 mb-2">Selesai Ujian?</h3>
+            <p class="text-slate-600 text-sm mb-6" id="confirm-text">Anda masih memiliki soal yang belum dijawab. Yakin ingin mengakhiri ujian?</p>
+            <div class="flex gap-3 justify-center">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 font-medium transition">Batal</button>
+                <button onclick="processExam()" class="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 font-medium transition">Ya, Selesai</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State variables
+        let userData = { nama: '', nim: '', kelas: '' };
+        let currentQuestionIndex = 0;
+        let userAnswers = {}; // { index: 'A' }
+        let timerInterval;
+        let timeRemaining = 60 * 60; // 60 minutes in seconds
+
+        // Database 50 Soal Komputer dan Masyarakat
+        const questions = [
+            // Sejarah dan Konsep Dasar (1-10)
+            {
+                text: "Istilah komputer (computer) berasal dari bahasa Latin 'computare' yang artinya...",
+                options: { A: "Mengetik", B: "Menghitung", C: "Mengingat", D: "Menyimpan" },
+                answer: "B"
+            },
+            {
+                text: "Siapakah tokoh yang sering dijuluki sebagai 'Bapak Komputer' karena mendesain mesin analitikal?",
+                options: { A: "Alan Turing", B: "Charles Babbage", C: "John von Neumann", D: "Bill Gates" },
+                answer: "B"
+            },
+            {
+                text: "Komputer generasi pertama menggunakan teknologi dasar berupa...",
+                options: { A: "Transistor", B: "Integrated Circuit (IC)", C: "Tabung Hampa Udara (Vacuum Tube)", D: "Microprocessor" },
+                answer: "C"
+            },
+            {
+                text: "Dampak positif perkembangan teknologi komputer di bidang pendidikan adalah, kecuali...",
+                options: { A: "Memudahkan pencarian literatur", B: "Munculnya sistem e-learning", C: "Meningkatnya angka plagiarisme instan", D: "Simulasi pembelajaran interaktif" },
+                answer: "C"
+            },
+            {
+                text: "Konsep pemanfaatan teknologi informasi untuk pelayanan publik oleh pemerintah kepada masyarakat disebut...",
+                options: { A: "E-Commerce", B: "E-Government", C: "E-Learning", D: "E-Business" },
+                answer: "B"
+            },
+            {
+                text: "Kesenjangan akses, keterampilan, dan penggunaan teknologi informasi antara berbagai kelompok masyarakat disebut...",
+                options: { A: "Digital Divide", B: "Cyber Space", C: "Technological Determinism", D: "Social Gap" },
+                answer: "A"
+            },
+            {
+                text: "Jaringan komputer global yang menghubungkan jutaan perangkat di seluruh dunia adalah pengertian dari...",
+                options: { A: "Intranet", B: "Ekstranet", C: "Internet", D: "LAN" },
+                answer: "C"
+            },
+            {
+                text: "Revolusi Industri 4.0 sangat erat kaitannya dengan teknologi berikut, kecuali...",
+                options: { A: "Internet of Things (IoT)", B: "Artificial Intelligence (AI)", C: "Mesin Uap", D: "Big Data" },
+                answer: "C"
+            },
+            {
+                text: "Manakah yang merupakan dampak negatif penggunaan gadget yang berlebihan terhadap kesehatan fisik?",
+                options: { A: "Nomophobia", B: "Cyberbullying", C: "Computer Vision Syndrome (CVS)", D: "Pencurian identitas" },
+                answer: "C"
+            },
+            {
+                text: "Kemampuan masyarakat untuk menggunakan dan memahami informasi dari berbagai sumber digital secara bijak disebut...",
+                options: { A: "Literasi Komputer", B: "Literasi Digital", C: "Literasi Media", D: "Literasi Informasi" },
+                answer: "B"
+            },
+
+            // Etika dan Profesionalisme TI (11-20)
+            {
+                text: "Pedoman perilaku baik dan buruk yang harus diikuti oleh seorang profesional di bidang TI disebut...",
+                options: { A: "Hukum Siber", B: "SOP Perusahaan", C: "Etika Profesi", D: "Undang-Undang" },
+                answer: "C"
+            },
+            {
+                text: "Netiquette merupakan singkatan dari...",
+                options: { A: "Network Etiquette", B: "Net Etiquette", C: "Internet Etiquette", D: "National Etiquette" },
+                answer: "C"
+            },
+            {
+                text: "Salah satu aturan dasar dalam etika berinternet (Netiquette) adalah 'Remember the Human', artinya...",
+                options: { A: "Hanya manusia yang boleh memakai internet", B: "Ingatlah bahwa lawan bicara di internet adalah manusia yang memiliki perasaan", C: "Manusia harus mengingat password", D: "Manusia adalah pencipta internet" },
+                answer: "B"
+            },
+            {
+                text: "Tindakan menyalin atau mengklaim karya cipta orang lain (tulisan, kode program) tanpa mencantumkan sumber disebut...",
+                options: { A: "Plagiarisme", B: "Spamming", C: "Phishing", D: "Hacking" },
+                answer: "A"
+            },
+            {
+                text: "Seorang administrator jaringan dilarang keras membaca email atau data pribadi pengguna di jaringannya. Ini berkaitan dengan prinsip...",
+                options: { A: "Ketersediaan (Availability)", B: "Integritas (Integrity)", C: "Kerahasiaan (Privacy/Confidentiality)", D: "Kecepatan" },
+                answer: "C"
+            },
+            {
+                text: "Organisasi profesi internasional yang sering menerbitkan kode etik bagi ilmuwan komputer dan engineer perangkat lunak adalah...",
+                options: { A: "WHO", B: "IEEE dan ACM", C: "UNESCO", D: "NATO" },
+                answer: "B"
+            },
+            {
+                text: "Mengirimkan pesan massal yang tidak diinginkan kepada banyak orang sekaligus disebut...",
+                options: { A: "Phishing", B: "Spamming", C: "Carding", D: "Defacing" },
+                answer: "B"
+            },
+            {
+                text: "Tindakan menggunakan huruf kapital (huruf besar) secara keseluruhan dalam komunikasi teks online biasanya dianggap sebagai...",
+                options: { A: "Penekanan yang sopan", B: "Hal yang biasa", C: "Bentuk kemarahan atau berteriak", D: "Kesalahan teknis" },
+                answer: "C"
+            },
+            {
+                text: "Sikap seorang profesional TI jika menemukan celah keamanan pada sistem tempat ia bekerja seharusnya...",
+                options: { A: "Menjual celah tersebut ke peretas", B: "Melaporkan kepada atasan dan memperbaiki", C: "Mengeksploitasinya untuk keuntungan pribadi", D: "Membiarkan karena bukan tugasnya" },
+                answer: "B"
+            },
+            {
+                text: "Sertifikasi di bidang TI (seperti CCNA, CEH) berfungsi utama untuk...",
+                options: { A: "Pajangan profil", B: "Membuktikan standar kompetensi keprofesian", C: "Syarat masuk kuliah", D: "Mendapatkan software gratis" },
+                answer: "B"
+            },
+
+            // Keamanan dan Cybercrime (21-30)
+            {
+                text: "Kejahatan dunia maya yang tujuannya menipu korban dengan situs palsu untuk mendapatkan data sensitif (password, kartu kredit) disebut...",
+                options: { A: "Deface", B: "Malware", C: "Phishing", D: "Ransomware" },
+                answer: "C"
+            },
+            {
+                text: "Jenis virus/malware yang mengenkripsi data korban dan meminta tebusan uang untuk membukanya disebut...",
+                options: { A: "Trojan Horse", B: "Worm", C: "Ransomware", D: "Adware" },
+                answer: "C"
+            },
+            {
+                text: "Tindakan merubah tampilan halaman depan sebuah website tanpa izin disebut...",
+                options: { A: "Carding", B: "Defacing", C: "Phreaking", D: "Cyberstalking" },
+                answer: "B"
+            },
+            {
+                text: "Kejahatan penyalahgunaan nomor kartu kredit orang lain untuk berbelanja online disebut...",
+                options: { A: "Carding", B: "Skimming", C: "Spamming", D: "Cracking" },
+                answer: "A"
+            },
+            {
+                text: "Seorang hacker yang meretas sistem dengan tujuan membantu menemukan celah dan memperbaikinya sering disebut...",
+                options: { A: "Black Hat Hacker", B: "Script Kiddie", C: "White Hat Hacker", D: "Phreaker" },
+                answer: "C"
+            },
+            {
+                text: "DDoS (Distributed Denial of Service) adalah jenis serangan siber yang bertujuan untuk...",
+                options: { A: "Mencuri password", B: "Membanjiri trafik server hingga lumpuh (down)", C: "Menghapus database", D: "Mengganti tampilan website" },
+                answer: "B"
+            },
+            {
+                text: "Metode mengamankan data dengan cara mengubah pesan asli menjadi teks acak yang tidak dapat dibaca disebut...",
+                options: { A: "Dekripsi", B: "Enkripsi", C: "Autentikasi", D: "Otorisasi" },
+                answer: "B"
+            },
+            {
+                text: "Cyberbullying adalah...",
+                options: { A: "Pencurian perangkat keras", B: "Tindakan perundungan/pelecehan yang dilakukan secara digital", C: "Hacking akun sosial media artis", D: "Membeli barang ilegal di internet" },
+                answer: "B"
+            },
+
+            {
+                text: "VPN (Virtual Private Network) sering digunakan masyarakat untuk...",
+                options: { A: "Mempercepat komputer", B: "Menyimpan file di cloud", C: "Mengamankan koneksi dan menyembunyikan identitas IP", D: "Menghapus virus" },
+                answer: "C"
+            },
+            {
+                text: "Di Indonesia, undang-undang yang mengatur aktivitas di dunia siber, transaksi elektronik, dan sanksi cybercrime adalah...",
+                options: { A: "UU Hak Cipta", B: "UU ITE", C: "UU Telekomunikasi", D: "UU Penyiaran" },
+                answer: "B"
+            },
+
+            // Hak Kekayaan Intelektual dan Privasi (31-40)
+            {
+                text: "Hak eksklusif bagi pencipta atau penerima hak untuk mengumumkan atau memperbanyak ciptaannya disebut...",
+                options: { A: "Hak Paten", B: "Hak Merek", C: "Hak Cipta", D: "Hak Desain Industri" },
+                answer: "C"
+            },
+            {
+                text: "Software yang lisensinya bebas untuk digunakan, dipelajari, diubah, dan didistribusikan ulang (termasuk source code-nya) disebut...",
+                options: { A: "Proprietary Software", B: "Freeware", C: "Open Source Software", D: "Shareware" },
+                answer: "C"
+            },
+            {
+                text: "Manakah contoh sistem operasi yang bersifat Open Source?",
+                options: { A: "Windows 11", B: "Mac OS", C: "Linux", D: "iOS" },
+                answer: "C"
+            },
+            {
+                text: "Mengunduh film atau perangkat lunak bajakan dari internet merupakan pelanggaran terhadap...",
+                options: { A: "Hak Cipta (HAKI)", B: "Hak Paten", C: "Hak Merek", D: "Keamanan Nasional" },
+                answer: "A"
+            },
+            {
+                text: "Perangkat lunak yang dapat diunduh gratis namun hanya untuk masa percobaan (trial) disebut...",
+                options: { A: "Open Source", B: "Shareware", C: "Adware", D: "Malware" },
+                answer: "B"
+            },
+            {
+                text: "Tanda berupa gambar, nama, kata, huruf, atau angka yang digunakan untuk membedakan barang/jasa dalam kegiatan perdagangan disebut...",
+                options: { A: "Paten", B: "Hak Cipta", C: "Merek (Trademark)", D: "Lisensi" },
+                answer: "C"
+            },
+            {
+                text: "Jejak data yang kita tinggalkan secara sengaja maupun tidak sengaja saat berselancar di internet disebut...",
+                options: { A: "Digital Bookmark", B: "Digital Footprint (Jejak Digital)", C: "Digital Cache", D: "Digital History" },
+                answer: "B"
+            },
+            {
+                text: "Membagikan data pribadi orang lain (seperti KTP, nomor HP, alamat) ke publik tanpa izin disebut praktik...",
+                options: { A: "Phishing", B: "Doxing", C: "Carding", D: "Trolling" },
+                answer: "B"
+            },
+            {
+                text: "Lisensi Creative Commons (CC) berfungsi untuk...",
+                options: { A: "Menjual software mahal", B: "Memblokir akses ke sebuah karya", C: "Memberikan kebebasan standar bagi kreator untuk membagikan karyanya dengan syarat tertentu", D: "Mendaftarkan hak paten mesin" },
+                answer: "C"
+            },
+            {
+                text: "Kebijakan yang mengatur bagaimana sebuah website atau aplikasi mengumpulkan dan mengelola data pengguna adalah...",
+                options: { A: "Terms of Service", B: "Privacy Policy", C: "Cookies", D: "SLA" },
+                answer: "B"
+            },
+
+            // Dampak Sosial, E-Commerce, Masa Depan (41-50)
+            {
+                text: "Penyebaran informasi yang tidak benar (bohong) namun dibuat seolah-olah benar di media sosial disebut...",
+                options: { A: "Spam", B: "Hoax", C: "Satire", D: "Clickbait" },
+                answer: "B"
+            },
+            {
+                text: "Kegiatan jual beli barang, jasa, atau transmisi dana yang dilakukan melalui jaringan elektronik/internet disebut...",
+                options: { A: "E-Government", B: "E-Commerce", C: "E-Banking", D: "E-Learning" },
+                answer: "B"
+            },
+            {
+                text: "Dampak negatif dari E-Commerce bagi toko fisik (konvensional) adalah...",
+                options: { A: "Meningkatnya pembeli lokal", B: "Potensi kalah saing dan penurunan penjualan jika tidak beradaptasi", C: "Mudah mencari distributor", D: "Biaya sewa ruko menjadi gratis" },
+                answer: "B"
+            },
+            {
+                text: "Bekerja dari rumah atau luar kantor menggunakan teknologi telekomunikasi sering disebut...",
+                options: { A: "Outsourcing", B: "Telecommuting / WFH", C: "Freelancing", D: "Multitasking" },
+                answer: "B"
+            },
+            {
+                text: "AI (Artificial Intelligence) memiliki kemampuan machine learning, yang berarti...",
+                options: { A: "Mesin yang memiliki perasaan mekanik", B: "Sistem yang mampu belajar dari data untuk meningkatkan kinerjanya", C: "Robot yang merakit mesin lain", D: "Mesin yang tidak membutuhkan listrik" },
+                answer: "B"
+            },
+            {
+                text: "Otomatisasi industri menggunakan robot dan AI menimbulkan kekhawatiran masyarakat akan...",
+                options: { A: "Naiknya harga barang secara drastis", B: "Hilangnya beberapa jenis lapangan pekerjaan manual", C: "Menurunnya kecepatan produksi", D: "Komputer yang meledak" },
+                answer: "B"
+            },
+            {
+                text: "Bentuk kejahatan menyebarkan materi atau muatan yang melanggar kesusilaan (pornografi) melanggar UU ITE Pasal...",
+                options: { A: "Pasal 27 ayat 1", B: "Pasal 27 ayat 3", C: "Pasal 28", D: "Pasal 30" },
+                answer: "A"
+            },
+            {
+                text: "Filter Bubble atau Echo Chamber di media sosial menyebabkan...",
+                options: { A: "Pengguna mendapat perspektif yang sangat luas dan netral", B: "Pengguna hanya terpapar pada informasi dan opini yang sejalan dengan pandangannya sendiri", C: "Layar handphone memiliki gelembung", D: "Berkurangnya jumlah iklan" },
+                answer: "B"
+            },
+            {
+                text: "Teknologi buku besar terdistribusi yang mendasari cryptocurrency seperti Bitcoin disebut...",
+                options: { A: "Big Data", B: "Cloud Computing", C: "Blockchain", D: "Virtual Reality" },
+                answer: "C"
+            },
+            {
+                text: "Sistem pemerintahan berbasis elektronik (SPBE) bertujuan untuk...",
+                options: { A: "Menghapus PNS", B: "Meningkatkan efisiensi, transparansi, dan pelayanan publik", C: "Memantau privasi warga 24 jam", D: "Menghabiskan anggaran TI" },
+                answer: "B"
+            }
+        ];
+
+        // DOM Elements
+        const views = {
+            login: document.getElementById('login-view'),
+            exam: document.getElementById('exam-view'),
+            result: document.getElementById('result-view')
+        };
+
+        const elements = {
+            form: document.getElementById('login-form'),
+            nama: document.getElementById('nama'),
+            nim: document.getElementById('nim'),
+            kelas: document.getElementById('kelas'),
+            navUserInfo: document.getElementById('nav-user-info'),
+            navNama: document.getElementById('nav-nama'),
+            navNim: document.getElementById('nav-nim'),
+            timerDisplay: document.getElementById('timer-display'),
+            qNum: document.getElementById('current-question-num'),
+            qText: document.getElementById('question-text'),
+            optionsContainer: document.getElementById('options-container'),
+            btnPrev: document.getElementById('btn-prev'),
+            btnNext: document.getElementById('btn-next'),
+            qGrid: document.getElementById('question-grid'),
+            ansCount: document.getElementById('answered-count'),
+            modal: document.getElementById('confirm-modal'),
+            modalText: document.getElementById('confirm-text')
+        };
+
+        // Initialize Login Event
+        elements.form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Set User Data
+            userData.nama = elements.nama.value.trim();
+            userData.nim = elements.nim.value.trim();
+            userData.kelas = elements.kelas.value.trim();
+
+            // Update UI
+            elements.navNama.textContent = userData.nama;
+            elements.navNim.textContent = `${userData.nim} - ${userData.kelas}`;
+            
+            // Switch View
+            views.login.classList.add('hidden');
+            views.exam.classList.remove('hidden');
+            elements.navUserInfo.classList.remove('hidden');
+
+            // Initialize Exam
+            initExam();
+        });
+
+        function initExam() {
+            renderGrid();
+            renderQuestion(0);
+            startTimer();
+        }
+
+        function formatTime(seconds) {
+            const h = Math.floor(seconds / 3600);
+            const m = Math.floor((seconds % 3600) / 60);
+            const s = seconds % 60;
+            if(h > 0) return `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+            return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        }
+
+        function startTimer() {
+            elements.timerDisplay.textContent = formatTime(timeRemaining);
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                elements.timerDisplay.textContent = formatTime(timeRemaining);
+                
+                if (timeRemaining <= 300) { // Under 5 minutes
+                    elements.timerDisplay.classList.replace('text-yellow-300', 'text-red-400');
+                    elements.timerDisplay.classList.add('animate-pulse');
+                }
+
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    processExam(); // Auto submit
+                }
+            }, 1000);
+        }
+
+        function renderGrid() {
+            elements.qGrid.innerHTML = '';
+            for (let i = 0; i < questions.length; i++) {
+                const btn = document.createElement('button');
+                btn.className = `w-10 h-10 flex items-center justify-center rounded-lg text-sm font-semibold transition-all border ${getGridColorClass(i)}`;
+                btn.textContent = i + 1;
+                btn.onclick = () => renderQuestion(i);
+                btn.id = `grid-btn-${i}`;
+                elements.qGrid.appendChild(btn);
+            }
+            updateAnswerCount();
+        }
+
+        function getGridColorClass(index) {
+            if (index === currentQuestionIndex) {
+                return 'bg-blue-600 text-white border-blue-600 shadow-md ring-2 ring-blue-300 ring-offset-1';
+            }
+            if (userAnswers[index]) {
+                return 'bg-green-500 text-white border-green-500 hover:bg-green-600';
+            }
+            return 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100';
+        }
+
+        function updateGridUI() {
+            for (let i = 0; i < questions.length; i++) {
+                const btn = document.getElementById(`grid-btn-${i}`);
+                if (btn) btn.className = `w-10 h-10 flex items-center justify-center rounded-lg text-sm font-semibold transition-all border ${getGridColorClass(i)}`;
+            }
+            updateAnswerCount();
+        }
+
+        function updateAnswerCount() {
+            const answered = Object.keys(userAnswers).length;
+            elements.ansCount.textContent = `${answered}/${questions.length} Dijawab`;
+            
+            if(answered === questions.length) {
+                elements.ansCount.classList.replace('bg-slate-700', 'bg-green-600');
+            } else {
+                elements.ansCount.classList.replace('bg-green-600', 'bg-slate-700');
+            }
+        }
+
+        function renderQuestion(index) {
+            currentQuestionIndex = index;
+            const q = questions[index];
+            
+            elements.qNum.textContent = index + 1;
+            elements.qText.textContent = q.text;
+            
+            elements.optionsContainer.innerHTML = '';
+            const opts = ['A', 'B', 'C', 'D'];
+            
+            opts.forEach(opt => {
+                const isSelected = userAnswers[index] === opt;
+                
+                const label = document.createElement('label');
+                label.className = `flex items-center p-4 border rounded-xl cursor-pointer transition-all ${isSelected ? 'border-blue-500 bg-blue-50 ring-1 ring-blue-500' : 'border-slate-200 hover:bg-slate-50 hover:border-slate-300'}`;
+                
+                const input = document.createElement('input');
+                input.type = 'radio';
+                input.name = `question-${index}`;
+                input.value = opt;
+                input.className = "w-5 h-5 text-blue-600 border-slate-300 focus:ring-blue-500 cursor-pointer";
+                input.checked = isSelected;
+                input.onchange = () => selectOption(index, opt);
+
+                const spanLetter = document.createElement('span');
+                spanLetter.className = `ml-4 w-8 h-8 flex items-center justify-center rounded-lg font-bold text-sm ${isSelected ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-700'}`;
+                spanLetter.textContent = opt;
+
+                const spanText = document.createElement('span');
+                spanText.className = "ml-3 text-slate-700";
+                spanText.textContent = q.options[opt];
+
+                label.appendChild(input);
+                label.appendChild(spanLetter);
+                label.appendChild(spanText);
+                
+                elements.optionsContainer.appendChild(label);
+            });
+
+            // Update Navigation Buttons
+            elements.btnPrev.disabled = index === 0;
+            
+            if (index === questions.length - 1) {
+                elements.btnNext.innerHTML = 'Selesai <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>';
+                elements.btnNext.onclick = confirmSubmit;
+                elements.btnNext.classList.replace('bg-blue-600', 'bg-green-600');
+                elements.btnNext.classList.replace('hover:bg-blue-700', 'hover:bg-green-700');
+            } else {
+                elements.btnNext.innerHTML = 'Selanjutnya <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>';
+                elements.btnNext.onclick = nextQuestion;
+                elements.btnNext.classList.replace('bg-green-600', 'bg-blue-600');
+                elements.btnNext.classList.replace('hover:bg-green-700', 'hover:bg-blue-700');
+            }
+
+            updateGridUI();
+        }
+
+        function selectOption(qIndex, option) {
+            userAnswers[qIndex] = option;
+            renderQuestion(qIndex); // Re-render to update selection style immediately
+        }
+
+        function clearAnswer() {
+            if (userAnswers[currentQuestionIndex]) {
+                delete userAnswers[currentQuestionIndex];
+                renderQuestion(currentQuestionIndex);
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < questions.length - 1) {
+                renderQuestion(currentQuestionIndex + 1);
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                renderQuestion(currentQuestionIndex - 1);
+            }
+        }
+
+        function confirmSubmit() {
+            const answeredCount = Object.keys(userAnswers).length;
+            const emptyCount = questions.length - answeredCount;
+            
+            if (emptyCount > 0) {
+                elements.modalText.textContent = `Anda masih memiliki ${emptyCount} soal yang belum dijawab. Yakin ingin mengakhiri ujian?`;
+            } else {
+                elements.modalText.textContent = `Anda telah menjawab semua soal. Yakin ingin menyimpan jawaban dan melihat hasil?`;
+            }
+            elements.modal.classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            elements.modal.classList.add('hidden');
+        }
+
+        function processExam() {
+            clearInterval(timerInterval);
+            closeConfirmModal();
+            
+            let correct = 0;
+            let wrong = 0;
+            let empty = 0;
+
+            questions.forEach((q, index) => {
+                const userAns = userAnswers[index];
+                if (!userAns) {
+                    empty++;
+                } else if (userAns === q.answer) {
+                    correct++;
+                } else {
+                    wrong++;
+                }
+            });
+
+            // Calculate Score (Max 100)
+            const score = (correct / questions.length) * 100;
+
+            // Update Result View
+            document.getElementById('res-nama').textContent = userData.nama;
+            document.getElementById('res-nim').textContent = `NIM: ${userData.nim}`;
+            document.getElementById('res-kelas').textContent = `Kelas: ${userData.kelas}`;
+            
+            document.getElementById('res-score').textContent = Math.round(score);
+            document.getElementById('res-correct').textContent = correct;
+            document.getElementById('res-wrong').textContent = wrong;
+            document.getElementById('res-empty').textContent = empty;
+
+            // Switch Views
+            views.exam.classList.add('hidden');
+            elements.navUserInfo.classList.add('hidden');
+            views.result.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
